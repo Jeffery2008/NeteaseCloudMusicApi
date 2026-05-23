@@ -1,20 +1,20 @@
-module.exports = (query, request) => {
-  query.cookie.os = 'ios'
-  query.cookie.appver = '8.7.01'
-  const data = {
-    userId: query.uid,
-    songId: query.sid,
-    adjustSongId: query.asid,
+module.exports = (Silian_query, Silian_request) => {
+  Silian_query.cookie.os = 'ios'
+  Silian_query.cookie.appver = '8.7.01'
+  const Silian_data = {
+    userId: Silian_query.uid,
+    songId: Silian_query.sid,
+    adjustSongId: Silian_query.asid,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/api/cloud/user/song/match`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

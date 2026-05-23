@@ -1,18 +1,18 @@
 // 一起听 房间情况
 
-module.exports = (query, request) => {
-  const data = {
-    roomId: query.roomId,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    roomId: Silian_query.roomId,
   }
-  return request(
+  return Silian_request(
     'POST',
     `http://interface.music.163.com/eapi/listen/together/room/check`,
-    data,
+    Silian_data,
     {
       crypto: 'eapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
       url: '/api/listen/together/room/check',
     },
   )

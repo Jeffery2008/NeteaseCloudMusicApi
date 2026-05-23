@@ -1,26 +1,26 @@
 // 收藏单曲到歌单 从歌单删除歌曲
 
-module.exports = async (query, request) => {
-  query.cookie.os = 'pc'
-  query.ids = query.ids || ''
-  const data = {
-    id: query.id,
+module.exports = async (Silian_query, Silian_request) => {
+  Silian_query.cookie.os = 'pc'
+  Silian_query.ids = Silian_query.ids || ''
+  const Silian_data = {
+    id: Silian_query.id,
     tracks: JSON.stringify(
-      query.ids.split(',').map((item) => {
-        return { type: 3, id: item }
+      Silian_query.ids.split(',').map((Silian_item) => {
+        return { type: 3, id: Silian_item }
       }),
     ),
   }
 
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/api/playlist/track/delete`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

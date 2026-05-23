@@ -1,24 +1,24 @@
 // 编辑用户信息
 
-module.exports = (query, request) => {
-  const data = {
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
     avatarImgId: '0',
-    birthday: query.birthday,
-    city: query.city,
-    gender: query.gender,
-    nickname: query.nickname,
-    province: query.province,
-    signature: query.signature,
+    birthday: Silian_query.birthday,
+    city: Silian_query.city,
+    gender: Silian_query.gender,
+    nickname: Silian_query.nickname,
+    province: Silian_query.province,
+    signature: Silian_query.signature,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/weapi/user/profile/update`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

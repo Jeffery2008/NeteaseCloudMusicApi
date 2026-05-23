@@ -1,18 +1,18 @@
 // 歌单打卡
 
-module.exports = (query, request) => {
-  const data = {
-    id: query.id,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    id: Silian_query.id,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/api/playlist/update/playcount`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

@@ -1,20 +1,20 @@
 // 垃圾桶
 
-module.exports = (query, request) => {
-  const data = {
-    songId: query.id,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    songId: Silian_query.id,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/weapi/radio/trash/add?alg=RT&songId=${
-      query.id
-    }&time=${query.time || 25}`,
-    data,
+      Silian_query.id
+    }&time=${Silian_query.time || 25}`,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

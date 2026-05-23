@@ -6,8 +6,8 @@
  * Register service worker.
  * ========================================================== */
 
-const RUNTIME = 'docsify'
-const HOSTNAME_WHITELIST = [
+const Silian_RUNTIME = 'docsify'
+const Silian_HOSTNAME_WHITELIST = [
   self.location.hostname,
   'fonts.gstatic.com',
   'fonts.googleapis.com',
@@ -15,25 +15,25 @@ const HOSTNAME_WHITELIST = [
 ]
 
 // The Util Function to hack URLs of intercepted requests
-const getFixedUrl = (req) => {
-  var now = Date.now()
-  var url = new URL(req.url)
+const Silian_getFixedUrl = (Silian_req) => {
+  var Silian_now = Date.now()
+  var Silian_url = new URL(Silian_req.url)
 
   // 1. fixed http URL
   // Just keep syncing with location.protocol
   // fetch(httpURL) belongs to active mixed content.
   // And fetch(httpRequest) is not supported yet.
-  url.protocol = self.location.protocol
+  Silian_url.protocol = self.location.protocol
 
   // 2. add query for caching-busting.
   // Github Pages served with Cache-Control: max-age=600
   // max-age on mutable content is error-prone, with SW life of bugs can even extend.
   // Until cache mode of Fetch API landed, we have to workaround cache-busting with query string.
   // Cache-Control-Bug: https://bugs.chromium.org/p/chromium/issues/detail?id=453190
-  if (url.hostname === self.location.hostname) {
-    url.search += (url.search ? '&' : '?') + 'cache-bust=' + now
+  if (Silian_url.hostname === self.location.hostname) {
+    Silian_url.search += (Silian_url.search ? '&' : '?') + 'cache-bust=' + Silian_now
   }
-  return url.href
+  return Silian_url.href
 }
 
 /**
@@ -42,8 +42,8 @@ const getFixedUrl = (req) => {
  *
  *  waitUntil(): activating ====> activated
  */
-self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim())
+self.addEventListener('activate', (Silian_event) => {
+  Silian_event.waitUntil(self.clients.claim())
 })
 
 /**
@@ -52,37 +52,37 @@ self.addEventListener('activate', (event) => {
  *
  *  void respondWith(Promise<Response> r)
  */
-self.addEventListener('fetch', (event) => {
+self.addEventListener('fetch', (Silian_event) => {
   // Skip some of cross-origin requests, like those for Google Analytics.
-  if (HOSTNAME_WHITELIST.indexOf(new URL(event.request.url).hostname) > -1) {
+  if (Silian_HOSTNAME_WHITELIST.indexOf(new URL(Silian_event.request.url).hostname) > -1) {
     // Stale-while-revalidate
     // similar to HTTP's stale-while-revalidate: https://www.mnot.net/blog/2007/12/12/stale
     // Upgrade from Jake's to Surma's: https://gist.github.com/surma/eb441223daaedf880801ad80006389f1
-    const cached = caches.match(event.request)
-    const fixedUrl = getFixedUrl(event.request)
-    const fetched = fetch(fixedUrl, { cache: 'no-store' })
-    const fetchedCopy = fetched.then((resp) => resp.clone())
+    const Silian_cached = caches.match(Silian_event.request)
+    const Silian_fixedUrl = Silian_getFixedUrl(Silian_event.request)
+    const Silian_fetched = fetch(Silian_fixedUrl, { cache: 'no-store' })
+    const Silian_fetchedCopy = Silian_fetched.then((Silian_resp) => Silian_resp.clone())
 
     // Call respondWith() with whatever we get first.
     // If the fetch fails (e.g disconnected), wait for the cache.
     // If there’s nothing in cache, wait for the fetch.
     // If neither yields a response, return offline pages.
-    event.respondWith(
-      Promise.race([fetched.catch((_) => cached), cached])
-        .then((resp) => resp || fetched)
-        .catch((_) => {
+    Silian_event.respondWith(
+      Promise.race([Silian_fetched.catch((Silian__) => Silian_cached), Silian_cached])
+        .then((Silian_resp) => Silian_resp || Silian_fetched)
+        .catch((Silian__) => {
           /* eat any errors */
         }),
     )
 
     // Update the cache with the version we fetched (only for ok status)
-    event.waitUntil(
-      Promise.all([fetchedCopy, caches.open(RUNTIME)])
+    Silian_event.waitUntil(
+      Promise.all([Silian_fetchedCopy, caches.open(Silian_RUNTIME)])
         .then(
-          ([response, cache]) =>
-            response.ok && cache.put(event.request, response),
+          ([Silian_response, Silian_cache]) =>
+            Silian_response.ok && Silian_cache.put(Silian_event.request, Silian_response),
         )
-        .catch((_) => {
+        .catch((Silian__) => {
           /* eat any errors */
         }),
     )

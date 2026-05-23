@@ -1,16 +1,16 @@
 // 创建歌单
 
-module.exports = (query, request) => {
-  query.cookie.os = 'pc'
-  const data = {
-    name: query.name,
-    privacy: query.privacy, //0 为普通歌单，10 为隐私歌单
-    type: query.type || 'NORMAL', // NORMAL|VIDEO|SHARED
+module.exports = (Silian_query, Silian_request) => {
+  Silian_query.cookie.os = 'pc'
+  const Silian_data = {
+    name: Silian_query.name,
+    privacy: Silian_query.privacy, //0 为普通歌单，10 为隐私歌单
+    type: Silian_query.type || 'NORMAL', // NORMAL|VIDEO|SHARED
   }
-  return request('POST', `https://music.163.com/api/playlist/create`, data, {
+  return Silian_request('POST', `https://music.163.com/api/playlist/create`, Silian_data, {
     crypto: 'weapi',
-    cookie: query.cookie,
-    proxy: query.proxy,
-    realIP: query.realIP,
+    cookie: Silian_query.cookie,
+    proxy: Silian_query.proxy,
+    realIP: Silian_query.realIP,
   })
 }

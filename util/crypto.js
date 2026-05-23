@@ -1,67 +1,67 @@
-const crypto = require('crypto')
-const iv = Buffer.from('0102030405060708')
-const presetKey = Buffer.from('0CoJUm6Qyw8W8jud')
-const linuxapiKey = Buffer.from('rFgB&h#%2?^eDg:Q')
-const base62 = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
-const publicKey =
+const Silian_crypto = require('crypto')
+const Silian_iv = Buffer.from('0102030405060708')
+const Silian_presetKey = Buffer.from('0CoJUm6Qyw8W8jud')
+const Silian_linuxapiKey = Buffer.from('rFgB&h#%2?^eDg:Q')
+const Silian_base62 = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
+const Silian_publicKey =
   '-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDgtQn2JZ34ZC28NWYpAUd98iZ37BUrX/aKzmFbt7clFSs6sXqHauqKWqdtLkF2KexO40H1YTX8z2lSgBBOAxLsvaklV8k4cBFK9snQXE9/DDaFt6Rr7iVZMldczhC0JNgTz+SHXT6CBHuX3e9SdB1Ua44oncaTWz7OBGLbCiK45wIDAQAB\n-----END PUBLIC KEY-----'
-const eapiKey = 'e82ckenh8dichen8'
+const Silian_eapiKey = 'e82ckenh8dichen8'
 
-const aesEncrypt = (buffer, mode, key, iv) => {
-  const cipher = crypto.createCipheriv('aes-128-' + mode, key, iv)
-  return Buffer.concat([cipher.update(buffer), cipher.final()])
+const Silian_aesEncrypt = (Silian_buffer, Silian_mode, Silian_key, Silian_iv) => {
+  const Silian_cipher = Silian_crypto.createCipheriv('aes-128-' + Silian_mode, Silian_key, Silian_iv)
+  return Buffer.concat([Silian_cipher.update(Silian_buffer), Silian_cipher.final()])
 }
 
-const rsaEncrypt = (buffer, key) => {
-  buffer = Buffer.concat([Buffer.alloc(128 - buffer.length), buffer])
-  return crypto.publicEncrypt(
-    { key: key, padding: crypto.constants.RSA_NO_PADDING },
-    buffer,
+const Silian_rsaEncrypt = (Silian_buffer, Silian_key) => {
+  Silian_buffer = Buffer.concat([Buffer.alloc(128 - Silian_buffer.length), Silian_buffer])
+  return Silian_crypto.publicEncrypt(
+    { key: Silian_key, padding: Silian_crypto.constants.RSA_NO_PADDING },
+    Silian_buffer,
   )
 }
 
-const weapi = (object) => {
-  const text = JSON.stringify(object)
-  const secretKey = crypto
+const Silian_weapi = (Silian_object) => {
+  const Silian_text = JSON.stringify(Silian_object)
+  const Silian_secretKey = Silian_crypto
     .randomBytes(16)
-    .map((n) => base62.charAt(n % 62).charCodeAt())
+    .map((Silian_n) => Silian_base62.charAt(Silian_n % 62).charCodeAt())
   return {
-    params: aesEncrypt(
+    params: Silian_aesEncrypt(
       Buffer.from(
-        aesEncrypt(Buffer.from(text), 'cbc', presetKey, iv).toString('base64'),
+        Silian_aesEncrypt(Buffer.from(Silian_text), 'cbc', Silian_presetKey, Silian_iv).toString('base64'),
       ),
       'cbc',
-      secretKey,
-      iv,
+      Silian_secretKey,
+      Silian_iv,
     ).toString('base64'),
-    encSecKey: rsaEncrypt(secretKey.reverse(), publicKey).toString('hex'),
+    encSecKey: Silian_rsaEncrypt(Silian_secretKey.reverse(), Silian_publicKey).toString('hex'),
   }
 }
 
-const linuxapi = (object) => {
-  const text = JSON.stringify(object)
+const Silian_linuxapi = (Silian_object) => {
+  const Silian_text = JSON.stringify(Silian_object)
   return {
-    eparams: aesEncrypt(Buffer.from(text), 'ecb', linuxapiKey, '')
+    eparams: Silian_aesEncrypt(Buffer.from(Silian_text), 'ecb', Silian_linuxapiKey, '')
       .toString('hex')
       .toUpperCase(),
   }
 }
 
-const eapi = (url, object) => {
-  const text = typeof object === 'object' ? JSON.stringify(object) : object
-  const message = `nobody${url}use${text}md5forencrypt`
-  const digest = crypto.createHash('md5').update(message).digest('hex')
-  const data = `${url}-36cd479b6b5-${text}-36cd479b6b5-${digest}`
+const Silian_eapi = (Silian_url, Silian_object) => {
+  const Silian_text = typeof Silian_object === 'object' ? JSON.stringify(Silian_object) : Silian_object
+  const Silian_message = `nobody${Silian_url}use${Silian_text}md5forencrypt`
+  const Silian_digest = Silian_crypto.createHash('md5').update(Silian_message).digest('hex')
+  const Silian_data = `${Silian_url}-36cd479b6b5-${Silian_text}-36cd479b6b5-${Silian_digest}`
   return {
-    params: aesEncrypt(Buffer.from(data), 'ecb', eapiKey, '')
+    params: Silian_aesEncrypt(Buffer.from(Silian_data), 'ecb', Silian_eapiKey, '')
       .toString('hex')
       .toUpperCase(),
   }
 }
 
-const decrypt = (cipherBuffer) => {
-  const decipher = crypto.createDecipheriv('aes-128-ecb', eapiKey, '')
-  return Buffer.concat([decipher.update(cipherBuffer), decipher.final()])
+const Silian_decrypt = (Silian_cipherBuffer) => {
+  const Silian_decipher = Silian_crypto.createDecipheriv('aes-128-ecb', Silian_eapiKey, '')
+  return Buffer.concat([Silian_decipher.update(Silian_cipherBuffer), Silian_decipher.final()])
 }
 
-module.exports = { weapi, linuxapi, eapi, decrypt }
+module.exports = { weapi: Silian_weapi, linuxapi: Silian_linuxapi, eapi: Silian_eapi, decrypt: Silian_decrypt }

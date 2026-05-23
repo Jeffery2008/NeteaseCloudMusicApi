@@ -1,21 +1,21 @@
 // 云贝推歌历史记录
 
-module.exports = (query, request) => {
-  const data = {
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
     page: JSON.stringify({
-      size: query.size || 20,
-      cursor: query.cursor || '',
+      size: Silian_query.size || 20,
+      cursor: Silian_query.cursor || '',
     }),
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/weapi/yunbei/rcmd/song/history/list`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

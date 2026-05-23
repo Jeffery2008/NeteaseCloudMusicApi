@@ -1,24 +1,24 @@
-module.exports = async (query, request) => {
-  const data = {
+module.exports = async (Silian_query, Silian_request) => {
+  const Silian_data = {
     type: 1,
   }
-  const result = await request(
+  const Silian_result = await Silian_request(
     'POST',
     `https://music.163.com/weapi/login/qrcode/unikey`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
   return {
     status: 200,
     body: {
-      data: result.body,
+      data: Silian_result.body,
       code: 200,
     },
-    cookie: result.cookie,
+    cookie: Silian_result.cookie,
   }
 }

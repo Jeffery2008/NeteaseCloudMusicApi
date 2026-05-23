@@ -1,20 +1,20 @@
 // 更新歌单标签
 
-module.exports = (query, request) => {
-  const data = {
-    id: query.id,
-    tags: query.tags,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    id: Silian_query.id,
+    tags: Silian_query.tags,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://interface3.music.163.com/eapi/playlist/tags/update`,
-    data,
+    Silian_data,
     {
       crypto: 'eapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
       url: '/api/playlist/tags/update',
-      realIP: query.realIP,
+      realIP: Silian_query.realIP,
     },
   )
 }

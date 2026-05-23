@@ -1,17 +1,17 @@
 // 私信歌单
 
-module.exports = (query, request) => {
-  query.cookie.os = 'pc'
-  const data = {
-    id: query.playlist,
+module.exports = (Silian_query, Silian_request) => {
+  Silian_query.cookie.os = 'pc'
+  const Silian_data = {
+    id: Silian_query.playlist,
     type: 'playlist',
-    msg: query.msg,
-    userIds: '[' + query.user_ids + ']',
+    msg: Silian_query.msg,
+    userIds: '[' + Silian_query.user_ids + ']',
   }
-  return request('POST', `https://music.163.com/weapi/msg/private/send`, data, {
+  return Silian_request('POST', `https://music.163.com/weapi/msg/private/send`, Silian_data, {
     crypto: 'weapi',
-    cookie: query.cookie,
-    proxy: query.proxy,
-    realIP: query.realIP,
+    cookie: Silian_query.cookie,
+    proxy: Silian_query.proxy,
+    realIP: Silian_query.realIP,
   })
 }

@@ -1,14 +1,14 @@
 // mv简要百科信息
-const crypto = require('crypto')
-module.exports = (query, request) => {
-  const data = {
-    mvId: query.id,
+const Silian_crypto = require('crypto')
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    mvId: Silian_query.id,
   }
-  return request('POST', `https://music.163.com/weapi/rep/ugc/mv/get`, data, {
+  return Silian_request('POST', `https://music.163.com/weapi/rep/ugc/mv/get`, Silian_data, {
     crypto: 'eapi',
-    cookie: query.cookie,
-    proxy: query.proxy,
-    realIP: query.realIP,
+    cookie: Silian_query.cookie,
+    proxy: Silian_query.proxy,
+    realIP: Silian_query.realIP,
     url: '/api/rep/ugc/mv/get',
   })
 }

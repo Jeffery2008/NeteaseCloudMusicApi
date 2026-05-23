@@ -1,19 +1,19 @@
-const mm = require('music-metadata')
-const uploadPlugin = require('../plugins/songUpload')
-const md5 = require('md5')
-module.exports = async (query, request) => {
-  let ext = 'mp3'
-  if (query.songFile.name.indexOf('flac') > -1) {
-    ext = 'flac'
+const Silian_mm = require('music-metadata')
+const Silian_uploadPlugin = require('../plugins/songUpload')
+const Silian_md5 = require('md5')
+module.exports = async (Silian_query, Silian_request) => {
+  let Silian_ext = 'mp3'
+  if (Silian_query.songFile.name.indexOf('flac') > -1) {
+    Silian_ext = 'flac'
   }
-  const filename = query.songFile.name
-    .replace('.' + ext, '')
+  const Silian_filename = Silian_query.songFile.name
+    .replace('.' + Silian_ext, '')
     .replace(/\s/g, '')
     .replace(/\./g, '_')
-  query.cookie.os = 'pc'
-  query.cookie.appver = '2.9.7'
-  const bitrate = 999000
-  if (!query.songFile) {
+  Silian_query.cookie.os = 'pc'
+  Silian_query.cookie.appver = '2.9.7'
+  const Silian_bitrate = 999000
+  if (!Silian_query.songFile) {
     return Promise.reject({
       status: 500,
       body: {
@@ -22,47 +22,47 @@ module.exports = async (query, request) => {
       },
     })
   }
-  if (!query.songFile.md5) {
+  if (!Silian_query.songFile.md5) {
     // 命令行上传没有md5和size信息,需要填充
-    query.songFile.md5 = md5(query.songFile.data)
-    query.songFile.size = query.songFile.data.byteLength
+    Silian_query.songFile.md5 = Silian_md5(Silian_query.songFile.data)
+    Silian_query.songFile.size = Silian_query.songFile.data.byteLength
   }
-  const res = await request(
+  const Silian_res = await Silian_request(
     'POST',
     `https://interface.music.163.com/api/cloud/upload/check`,
     {
-      bitrate: String(bitrate),
+      bitrate: String(Silian_bitrate),
       ext: '',
-      length: query.songFile.size,
-      md5: query.songFile.md5,
+      length: Silian_query.songFile.size,
+      md5: Silian_query.songFile.md5,
       songId: '0',
       version: 1,
     },
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
-  let artist = ''
-  let album = ''
-  let songName = ''
+  let Silian_artist = ''
+  let Silian_album = ''
+  let Silian_songName = ''
   try {
-    const metadata = await mm.parseBuffer(
-      query.songFile.data,
-      query.songFile.mimetype,
+    const Silian_metadata = await Silian_mm.parseBuffer(
+      Silian_query.songFile.data,
+      Silian_query.songFile.mimetype,
     )
-    const info = metadata.common
+    const Silian_info = Silian_metadata.common
 
-    if (info.title) {
-      songName = info.title
+    if (Silian_info.title) {
+      Silian_songName = Silian_info.title
     }
-    if (info.album) {
-      album = info.album
+    if (Silian_info.album) {
+      Silian_album = Silian_info.album
     }
-    if (info.artist) {
-      artist = info.artist
+    if (Silian_info.artist) {
+      Silian_artist = Silian_info.artist
     }
     // if (metadata.native.ID3v1) {
     //   metadata.native.ID3v1.forEach((item) => {
@@ -88,72 +88,72 @@ module.exports = async (query, request) => {
     //   album,
     //   songName,
     // })
-  } catch (error) {
-    console.log(error)
+  } catch (Silian_error) {
+    console.log(Silian_error)
   }
-  const tokenRes = await request(
+  const Silian_tokenRes = await Silian_request(
     'POST',
     `https://music.163.com/weapi/nos/token/alloc`,
     {
       bucket: '',
-      ext: ext,
-      filename: filename,
+      ext: Silian_ext,
+      filename: Silian_filename,
       local: false,
       nos_product: 3,
       type: 'audio',
-      md5: query.songFile.md5,
+      md5: Silian_query.songFile.md5,
     },
-    { crypto: 'weapi', cookie: query.cookie, proxy: query.proxy },
+    { crypto: 'weapi', cookie: Silian_query.cookie, proxy: Silian_query.proxy },
   )
 
-  if (res.body.needUpload) {
-    const uploadInfo = await uploadPlugin(query, request)
+  if (Silian_res.body.needUpload) {
+    const Silian_uploadInfo = await Silian_uploadPlugin(Silian_query, Silian_request)
     // console.log('uploadInfo', uploadInfo.body.result.resourceId)
   }
   // console.log(tokenRes.body.result)
-  const res2 = await request(
+  const Silian_res2 = await Silian_request(
     'POST',
     `https://music.163.com/api/upload/cloud/info/v2`,
     {
-      md5: query.songFile.md5,
-      songid: res.body.songId,
-      filename: query.songFile.name,
-      song: songName || filename,
-      album: album || '未知专辑',
-      artist: artist || '未知艺术家',
-      bitrate: String(bitrate),
-      resourceId: tokenRes.body.result.resourceId,
+      md5: Silian_query.songFile.md5,
+      songid: Silian_res.body.songId,
+      filename: Silian_query.songFile.name,
+      song: Silian_songName || Silian_filename,
+      album: Silian_album || '未知专辑',
+      artist: Silian_artist || '未知艺术家',
+      bitrate: String(Silian_bitrate),
+      resourceId: Silian_tokenRes.body.result.resourceId,
     },
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
   // console.log({ res2, privateCloud: res2.body.privateCloud })
   // console.log(res.body.songId, 'songid')
-  const res3 = await request(
+  const Silian_res3 = await Silian_request(
     'POST',
     `https://interface.music.163.com/api/cloud/pub/v2`,
     {
-      songid: res2.body.songId,
+      songid: Silian_res2.body.songId,
     },
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
   // console.log({ res3 })
   return {
     status: 200,
     body: {
-      ...res.body,
-      ...res3.body,
+      ...Silian_res.body,
+      ...Silian_res3.body,
       // ...uploadInfo,
     },
-    cookie: res.cookie,
+    cookie: Silian_res.cookie,
   }
 }

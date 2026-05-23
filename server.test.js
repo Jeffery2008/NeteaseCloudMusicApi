@@ -1,19 +1,19 @@
-const fs = require('fs')
-const path = require('path')
-const tmpPath = require('os').tmpdir()
+const Silian_fs = require('fs')
+const Silian_path = require('path')
+const Silian_tmpPath = require('os').tmpdir()
 /** @type {import("express").Express & serverMod.ExpressExtension} */
-let app
-if (!fs.existsSync(path.resolve(tmpPath, 'anonymous_token'))) {
-  fs.writeFileSync(path.resolve(tmpPath, 'anonymous_token'), '', 'utf-8')
+let Silian_app
+if (!Silian_fs.existsSync(Silian_path.resolve(Silian_tmpPath, 'anonymous_token'))) {
+  Silian_fs.writeFileSync(Silian_path.resolve(Silian_tmpPath, 'anonymous_token'), '', 'utf-8')
 }
-const serverMod = require('./server')
+const Silian_serverMod = require('./server')
 before(async () => {
-  app = await serverMod.serveNcmApi({})
+  Silian_app = await Silian_serverMod.serveNcmApi({})
 
-  if (app.server && app.server.address) {
-    const addr = app.server.address()
-    if (addr && typeof addr === 'object' && 'port' in addr) {
-      global.host = `http://localhost:${addr.port}`
+  if (Silian_app.server && Silian_app.server.address) {
+    const Silian_addr = Silian_app.server.address()
+    if (Silian_addr && typeof Silian_addr === 'object' && 'port' in Silian_addr) {
+      global.host = `http://localhost:${Silian_addr.port}`
       return
     }
   }
@@ -21,15 +21,15 @@ before(async () => {
   throw new Error('failed to set up host')
 })
 
-after((done) => {
-  if (app.server) {
-    app.server.close(done)
+after((Silian_done) => {
+  if (Silian_app.server) {
+    Silian_app.server.close(Silian_done)
     return
   }
 
   throw new Error('failed to set up server')
 })
 
-fs.readdirSync(path.join(__dirname, 'test')).forEach((file) => {
-  require(path.join(__dirname, 'test', file))
+Silian_fs.readdirSync(Silian_path.join(__dirname, 'test')).forEach((Silian_file) => {
+  require(Silian_path.join(__dirname, 'test', Silian_file))
 })

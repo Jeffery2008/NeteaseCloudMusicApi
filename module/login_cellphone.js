@@ -1,42 +1,42 @@
 // 手机登录
 
-const crypto = require('crypto')
+const Silian_crypto = require('crypto')
 
-module.exports = async (query, request) => {
-  query.cookie.os = 'ios'
-  query.cookie.appver = '8.7.01'
-  const data = {
-    phone: query.phone,
-    countrycode: query.countrycode || '86',
-    captcha: query.captcha,
-    [query.captcha ? 'captcha' : 'password']: query.captcha
-      ? query.captcha
-      : query.md5_password ||
-        crypto.createHash('md5').update(query.password).digest('hex'),
+module.exports = async (Silian_query, Silian_request) => {
+  Silian_query.cookie.os = 'ios'
+  Silian_query.cookie.appver = '8.7.01'
+  const Silian_data = {
+    phone: Silian_query.phone,
+    countrycode: Silian_query.countrycode || '86',
+    captcha: Silian_query.captcha,
+    [Silian_query.captcha ? 'captcha' : 'password']: Silian_query.captcha
+      ? Silian_query.captcha
+      : Silian_query.md5_password ||
+        Silian_crypto.createHash('md5').update(Silian_query.password).digest('hex'),
     rememberLogin: 'true',
   }
-  let result = await request(
+  let Silian_result = await Silian_request(
     'POST',
     `https://music.163.com/weapi/login/cellphone`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
       ua: 'pc',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 
-  if (result.body.code === 200) {
-    result = {
+  if (Silian_result.body.code === 200) {
+    Silian_result = {
       status: 200,
       body: {
-        ...result.body,
-        cookie: result.cookie.join(';'),
+        ...Silian_result.body,
+        cookie: Silian_result.cookie.join(';'),
       },
-      cookie: result.cookie,
+      cookie: Silian_result.cookie,
     }
   }
-  return result
+  return Silian_result
 }

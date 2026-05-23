@@ -1,16 +1,16 @@
 // 电台详情
 
-module.exports = (query, request) => {
-  const data = {
-    time: query.time || '-1',
-    id: query.id,
-    limit: query.limit || '20',
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    time: Silian_query.time || '-1',
+    id: Silian_query.id,
+    limit: Silian_query.limit || '20',
     total: 'true',
   }
-  return request('POST', `https://music.163.com/api/djradio/subscriber`, data, {
+  return Silian_request('POST', `https://music.163.com/api/djradio/subscriber`, Silian_data, {
     crypto: 'weapi',
-    cookie: query.cookie,
-    proxy: query.proxy,
-    realIP: query.realIP,
+    cookie: Silian_query.cookie,
+    proxy: Silian_query.proxy,
+    realIP: Silian_query.realIP,
   })
 }

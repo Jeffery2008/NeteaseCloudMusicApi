@@ -1,30 +1,30 @@
 // 搜索
 
-module.exports = (query, request) => {
-  if (query.type && query.type == '2000') {
-    const data = {
-      keyword: query.keywords,
+module.exports = (Silian_query, Silian_request) => {
+  if (Silian_query.type && Silian_query.type == '2000') {
+    const Silian_data = {
+      keyword: Silian_query.keywords,
       scene: 'normal',
-      limit: query.limit || 30,
-      offset: query.offset || 0,
+      limit: Silian_query.limit || 30,
+      offset: Silian_query.offset || 0,
     }
-    return request('POST', `https://music.163.com/api/search/voice/get`, data, {
+    return Silian_request('POST', `https://music.163.com/api/search/voice/get`, Silian_data, {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     })
   }
-  const data = {
-    s: query.keywords,
-    type: query.type || 1, // 1: 单曲, 10: 专辑, 100: 歌手, 1000: 歌单, 1002: 用户, 1004: MV, 1006: 歌词, 1009: 电台, 1014: 视频
-    limit: query.limit || 30,
-    offset: query.offset || 0,
+  const Silian_data = {
+    s: Silian_query.keywords,
+    type: Silian_query.type || 1, // 1: 单曲, 10: 专辑, 100: 歌手, 1000: 歌单, 1002: 用户, 1004: MV, 1006: 歌词, 1009: 电台, 1014: 视频
+    limit: Silian_query.limit || 30,
+    offset: Silian_query.offset || 0,
   }
-  return request('POST', `https://music.163.com/weapi/search/get`, data, {
+  return Silian_request('POST', `https://music.163.com/weapi/search/get`, Silian_data, {
     crypto: 'weapi',
-    cookie: query.cookie,
-    proxy: query.proxy,
-    realIP: query.realIP,
+    cookie: Silian_query.cookie,
+    proxy: Silian_query.proxy,
+    realIP: Silian_query.realIP,
   })
 }

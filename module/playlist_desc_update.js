@@ -1,20 +1,20 @@
 // 更新歌单描述
 
-module.exports = (query, request) => {
-  const data = {
-    id: query.id,
-    desc: query.desc,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    id: Silian_query.id,
+    desc: Silian_query.desc,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://interface3.music.163.com/eapi/playlist/desc/update`,
-    data,
+    Silian_data,
     {
       crypto: 'eapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
       url: '/api/playlist/desc/update',
-      realIP: query.realIP,
+      realIP: Silian_query.realIP,
     },
   )
 }

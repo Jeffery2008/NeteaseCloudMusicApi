@@ -1,23 +1,23 @@
 // 用户动态
 
-module.exports = (query, request) => {
-  query.cookie.os = 'ios'
-  query.cookie.appver = '8.7.01'
-  const data = {
+module.exports = (Silian_query, Silian_request) => {
+  Silian_query.cookie.os = 'ios'
+  Silian_query.cookie.appver = '8.7.01'
+  const Silian_data = {
     getcounts: true,
-    time: query.lasttime || -1,
-    limit: query.limit || 30,
+    time: Silian_query.lasttime || -1,
+    limit: Silian_query.limit || 30,
     total: false,
   }
-  return request(
+  return Silian_request(
     'POST',
-    `https://music.163.com/api/event/get/${query.uid}`,
-    data,
+    `https://music.163.com/api/event/get/${Silian_query.uid}`,
+    Silian_data,
     {
       crypto: 'api',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

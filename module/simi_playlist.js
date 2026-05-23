@@ -1,20 +1,20 @@
 // 相似歌单
 
-module.exports = (query, request) => {
-  const data = {
-    songid: query.id,
-    limit: query.limit || 50,
-    offset: query.offset || 0,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    songid: Silian_query.id,
+    limit: Silian_query.limit || 50,
+    offset: Silian_query.offset || 0,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/weapi/discovery/simiPlaylist`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

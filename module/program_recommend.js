@@ -1,20 +1,20 @@
 // 推荐节目
 
-module.exports = (query, request) => {
-  const data = {
-    cateId: query.type,
-    limit: query.limit || 10,
-    offset: query.offset || 0,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    cateId: Silian_query.type,
+    limit: Silian_query.limit || 10,
+    offset: Silian_query.offset || 0,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/weapi/program/recommend/v1`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

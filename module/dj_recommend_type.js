@@ -23,19 +23,19 @@
     旅途|城市 12
 */
 
-module.exports = (query, request) => {
-  const data = {
-    cateId: query.type,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    cateId: Silian_query.type,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/weapi/djradio/recommend`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

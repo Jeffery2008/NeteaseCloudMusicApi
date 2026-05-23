@@ -1,21 +1,21 @@
 // 一起听 发送心跳
 
-module.exports = (query, request) => {
-  const data = {
-    roomId: query.roomId,
-    songId: query.songId,
-    playStatus: query.playStatus,
-    progress: query.progress,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    roomId: Silian_query.roomId,
+    songId: Silian_query.songId,
+    playStatus: Silian_query.playStatus,
+    progress: Silian_query.progress,
   }
-  return request(
+  return Silian_request(
     'POST',
     `http://interface.music.163.com/eapi/listen/together/heartbeat`,
-    data,
+    Silian_data,
     {
       crypto: 'eapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
       url: '/api/listen/together/heartbeat',
     },
   )

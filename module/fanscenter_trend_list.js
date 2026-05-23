@@ -1,20 +1,20 @@
 // 粉丝来源
-const crypto = require('crypto')
-module.exports = (query, request) => {
-  const data = {
-    startTime: query.startTime || Date.now() - 7 * 24 * 3600 * 1000,
-    endTime: query.endTime || Date.now(),
-    type: query.type || 0, //新增关注:0 新增取关:1
+const Silian_crypto = require('crypto')
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    startTime: Silian_query.startTime || Date.now() - 7 * 24 * 3600 * 1000,
+    endTime: Silian_query.endTime || Date.now(),
+    type: Silian_query.type || 0, //新增关注:0 新增取关:1
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://interface.music.163.com/weapi/fanscenter/trend/list`,
-    data,
+    Silian_data,
     {
       crypto: 'eapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
       url: '/api/fanscenter/trend/list',
     },
   )

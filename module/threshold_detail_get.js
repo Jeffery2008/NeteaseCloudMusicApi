@@ -1,16 +1,16 @@
 // 获取达人达标信息
-const crypto = require('crypto')
-module.exports = (query, request) => {
-  const data = {}
-  return request(
+const Silian_crypto = require('crypto')
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {}
+  return Silian_request(
     'POST',
     `https://music.163.com/weapi/influencer/web/apply/threshold/detail/get`,
-    data,
+    Silian_data,
     {
       crypto: 'eapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
       url: '/api/influencer/web/apply/threshold/detail/get',
     },
   )

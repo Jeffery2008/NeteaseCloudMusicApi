@@ -1,7 +1,7 @@
 // 排行榜
-module.exports = (query, request) => {
-  query.cookie.os = 'pc'
-  if (query.idx) {
+module.exports = (Silian_query, Silian_request) => {
+  Silian_query.cookie.os = 'pc'
+  if (Silian_query.idx) {
     return Promise.resolve({
       status: 500,
       body: {
@@ -11,20 +11,20 @@ module.exports = (query, request) => {
     })
   }
 
-  const data = {
-    id: query.id,
+  const Silian_data = {
+    id: Silian_query.id,
     n: '500',
     s: '0',
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://interface3.music.163.com/api/playlist/v4/detail`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

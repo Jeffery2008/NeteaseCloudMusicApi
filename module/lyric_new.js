@@ -1,8 +1,8 @@
 // 新版歌词 - 包含逐字歌词
 
-module.exports = (query, request) => {
-  const data = {
-    id: query.id,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    id: Silian_query.id,
     cp: false,
     tv: 0,
     lv: 0,
@@ -12,15 +12,15 @@ module.exports = (query, request) => {
     ytv: 0,
     yrv: 0,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://interface3.music.163.com/eapi/song/lyric/v1`,
-    data,
+    Silian_data,
     {
       crypto: 'eapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
       url: '/api/song/lyric/v1',
     },
   )

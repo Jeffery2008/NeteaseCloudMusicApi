@@ -1,24 +1,24 @@
 // 歌手相关视频
 
-module.exports = (query, request) => {
-  const data = {
-    artistId: query.id,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    artistId: Silian_query.id,
     page: JSON.stringify({
-      size: query.size || 10,
-      cursor: query.cursor || 0,
+      size: Silian_query.size || 10,
+      cursor: Silian_query.cursor || 0,
     }),
     tab: 0,
-    order: query.order || 0,
+    order: Silian_query.order || 0,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/weapi/mlog/artist/video`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

@@ -1,19 +1,19 @@
 // 音乐人歌曲播放趋势
 
-module.exports = (query, request) => {
-  const data = {
-    startTime: query.startTime,
-    endTime: query.endTime,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    startTime: Silian_query.startTime,
+    endTime: Silian_query.endTime,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/weapi/creator/musician/play/count/statistic/data/trend/get`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

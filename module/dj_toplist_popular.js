@@ -1,14 +1,14 @@
 // 电台最热主播榜
 
-module.exports = (query, request) => {
-  const data = {
-    limit: query.limit || 100,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    limit: Silian_query.limit || 100,
     // 不支持 offset
   }
-  return request('POST', `https://music.163.com/api/dj/toplist/popular`, data, {
+  return Silian_request('POST', `https://music.163.com/api/dj/toplist/popular`, Silian_data, {
     crypto: 'weapi',
-    cookie: query.cookie,
-    proxy: query.proxy,
-    realIP: query.realIP,
+    cookie: Silian_query.cookie,
+    proxy: Silian_query.proxy,
+    realIP: Silian_query.realIP,
   })
 }

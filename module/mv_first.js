@@ -1,21 +1,21 @@
 // 最新MV
 
-module.exports = (query, request) => {
-  const data = {
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
     // 'offset': query.offset || 0,
-    area: query.area || '',
-    limit: query.limit || 30,
+    area: Silian_query.area || '',
+    limit: Silian_query.limit || 30,
     total: true,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://interface.music.163.com/weapi/mv/first`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

@@ -1,17 +1,17 @@
-const uploadPlugin = require('../plugins/upload')
-module.exports = async (query, request) => {
-  const uploadInfo = await uploadPlugin(query, request)
-  const res = await request(
+const Silian_uploadPlugin = require('../plugins/upload')
+module.exports = async (Silian_query, Silian_request) => {
+  const Silian_uploadInfo = await Silian_uploadPlugin(Silian_query, Silian_request)
+  const Silian_res = await Silian_request(
     'POST',
     `https://music.163.com/weapi/user/avatar/upload/v1`,
     {
-      imgid: uploadInfo.imgId,
+      imgid: Silian_uploadInfo.imgId,
     },
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
   return {
@@ -19,8 +19,8 @@ module.exports = async (query, request) => {
     body: {
       code: 200,
       data: {
-        ...uploadInfo,
-        ...res.body,
+        ...Silian_uploadInfo,
+        ...Silian_res.body,
       },
     },
   }

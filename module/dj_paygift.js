@@ -1,19 +1,19 @@
 // 付费电台
 
-module.exports = (query, request) => {
-  const data = {
-    limit: query.limit || 30,
-    offset: query.offset || 0,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    limit: Silian_query.limit || 30,
+    offset: Silian_query.offset || 0,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/weapi/djradio/home/paygift/list?_nmclfl=1`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

@@ -1,48 +1,48 @@
 // 游客登录
-const crypto = require('crypto')
-const ID_XOR_KEY_1 = Buffer.from('3go8&$833h0k(2)2')
+const Silian_crypto = require('crypto')
+const Silian_ID_XOR_KEY_1 = Buffer.from('3go8&$833h0k(2)2')
 
-function cloudmusic_dll_encode_id(some_id) {
-  const xored = Buffer.from(
-    [...some_id].map(
-      (c, idx) => c.charCodeAt(0) ^ ID_XOR_KEY_1[idx % ID_XOR_KEY_1.length],
+function Silian_cloudmusic_dll_encode_id(Silian_some_id) {
+  const Silian_xored = Buffer.from(
+    [...Silian_some_id].map(
+      (Silian_c, Silian_idx) => Silian_c.charCodeAt(0) ^ Silian_ID_XOR_KEY_1[Silian_idx % Silian_ID_XOR_KEY_1.length],
     ),
   )
-  const digest = crypto.createHash('md5').update(xored).digest()
-  return digest.toString('base64')
+  const Silian_digest = Silian_crypto.createHash('md5').update(Silian_xored).digest()
+  return Silian_digest.toString('base64')
 }
 
-module.exports = async (query, request) => {
-  query.cookie.os = 'iOS'
-  const deviceId = `NMUSIC`
-  const encodedId = Buffer.from(
-    `${deviceId} ${cloudmusic_dll_encode_id(deviceId)}`,
+module.exports = async (Silian_query, Silian_request) => {
+  Silian_query.cookie.os = 'iOS'
+  const Silian_deviceId = `NMUSIC`
+  const Silian_encodedId = Buffer.from(
+    `${Silian_deviceId} ${Silian_cloudmusic_dll_encode_id(Silian_deviceId)}`,
   )
-  const username = encodedId.toString('base64')
-  const data = {
+  const Silian_username = Silian_encodedId.toString('base64')
+  const Silian_data = {
     /* A base64 encoded string. */
-    username: username,
+    username: Silian_username,
   }
-  let result = await request(
+  let Silian_result = await Silian_request(
     'POST',
     `https://music.163.com/api/register/anonimous`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
-  if (result.body.code === 200) {
-    result = {
+  if (Silian_result.body.code === 200) {
+    Silian_result = {
       status: 200,
       body: {
-        ...result.body,
-        cookie: result.cookie.join(';'),
+        ...Silian_result.body,
+        cookie: Silian_result.cookie.join(';'),
       },
-      cookie: result.cookie,
+      cookie: Silian_result.cookie,
     }
   }
-  return result
+  return Silian_result
 }

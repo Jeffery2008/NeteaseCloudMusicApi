@@ -1,24 +1,24 @@
 module.exports = {
-  toBoolean(val) {
-    if (typeof val === 'boolean') return val
-    if (val === '') return val
-    return val === 'true' || val == '1'
+  toBoolean(Silian_val) {
+    if (typeof Silian_val === 'boolean') return Silian_val
+    if (Silian_val === '') return Silian_val
+    return Silian_val === 'true' || Silian_val == '1'
   },
-  cookieToJson(cookie) {
-    if (!cookie) return {}
-    let cookieArr = cookie.split(';')
-    let obj = {}
-    cookieArr.forEach((i) => {
-      let arr = i.split('=')
-      obj[arr[0]] = arr[1]
+  cookieToJson(Silian_cookie) {
+    if (!Silian_cookie) return {}
+    let Silian_cookieArr = Silian_cookie.split(';')
+    let Silian_obj = {}
+    Silian_cookieArr.forEach((Silian_i) => {
+      let Silian_arr = Silian_i.split('=')
+      Silian_obj[Silian_arr[0]] = Silian_arr[1]
     })
-    return obj
+    return Silian_obj
   },
-  getRandom(num) {
-    var random = Math.floor(
+  getRandom(Silian_num) {
+    var Silian_random = Math.floor(
       (Math.random() + Math.floor(Math.random() * 9 + 1)) *
-        Math.pow(10, num - 1),
+        Math.pow(10, Silian_num - 1),
     )
-    return random
+    return Silian_random
   },
 }

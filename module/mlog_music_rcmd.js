@@ -1,23 +1,23 @@
 // 歌曲相关视频
 
-module.exports = (query, request) => {
-  const data = {
-    id: query.mvid || 0,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    id: Silian_query.mvid || 0,
     type: 2,
     rcmdType: 20,
-    limit: query.limit || 10,
-    extInfo: JSON.stringify({ songId: query.songid }),
+    limit: Silian_query.limit || 10,
+    extInfo: JSON.stringify({ songId: Silian_query.songid }),
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://interface.music.163.com/eapi/mlog/rcmd/feed/list`,
-    data,
+    Silian_data,
     {
       crypto: 'eapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
       url: '/api/mlog/rcmd/feed/list',
-      realIP: query.realIP,
+      realIP: Silian_query.realIP,
     },
   )
 }

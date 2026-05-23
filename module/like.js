@@ -1,19 +1,19 @@
 // 红心与取消红心歌曲
 
-module.exports = (query, request) => {
-  query.cookie.os = 'pc'
-  query.cookie.appver = '2.9.7'
-  query.like = query.like == 'false' ? false : true
-  const data = {
+module.exports = (Silian_query, Silian_request) => {
+  Silian_query.cookie.os = 'pc'
+  Silian_query.cookie.appver = '2.9.7'
+  Silian_query.like = Silian_query.like == 'false' ? false : true
+  const Silian_data = {
     alg: 'itembased',
-    trackId: query.id,
-    like: query.like,
+    trackId: Silian_query.id,
+    like: Silian_query.like,
     time: '3',
   }
-  return request('POST', `https://music.163.com/api/radio/like`, data, {
+  return Silian_request('POST', `https://music.163.com/api/radio/like`, Silian_data, {
     crypto: 'weapi',
-    cookie: query.cookie,
-    proxy: query.proxy,
-    realIP: query.realIP,
+    cookie: Silian_query.cookie,
+    proxy: Silian_query.proxy,
+    realIP: Silian_query.realIP,
   })
 }

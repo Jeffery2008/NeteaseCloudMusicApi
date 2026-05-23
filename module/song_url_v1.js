@@ -2,28 +2,28 @@
 // 此版本不再采用 br 作为音质区分的标准
 // 而是采用 standard, exhigh, lossless, hires, jyeffect(高清环绕声), sky(沉浸环绕声), jymaster(超清母带) 进行音质判断
 
-const crypto = require('crypto')
-module.exports = (query, request) => {
-  query.cookie.os = 'android'
-  query.cookie.appver = '8.10.05'
-  const data = {
-    ids: '[' + query.id + ']',
-    level: query.level,
+const Silian_crypto = require('crypto')
+module.exports = (Silian_query, Silian_request) => {
+  Silian_query.cookie.os = 'android'
+  Silian_query.cookie.appver = '8.10.05'
+  const Silian_data = {
+    ids: '[' + Silian_query.id + ']',
+    level: Silian_query.level,
     encodeType: 'flac',
   }
-  if (data.level == 'sky') {
-    data.immerseType = 'c51'
+  if (Silian_data.level == 'sky') {
+    Silian_data.immerseType = 'c51'
   }
-  console.log(data)
-  return request(
+  console.log(Silian_data)
+  return Silian_request(
     'POST',
     `https://interface.music.163.com/eapi/song/enhance/player/url/v1`,
-    data,
+    Silian_data,
     {
       crypto: 'eapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
       url: '/api/song/enhance/player/url/v1',
     },
   )

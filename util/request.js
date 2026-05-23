@@ -1,22 +1,22 @@
-const encrypt = require('./crypto')
-const crypto = require('crypto')
-const { default: axios } = require('axios')
-const { PacProxyAgent } = require('pac-proxy-agent')
-const http = require('http')
-const https = require('https')
-const tunnel = require('tunnel')
-const fs = require('fs')
-const path = require('path')
-const tmpPath = require('os').tmpdir()
-const anonymous_token = fs.readFileSync(
-  path.resolve(tmpPath, './anonymous_token'),
+const Silian_encrypt = require('./crypto')
+const Silian_crypto = require('crypto')
+const { default: Silian_axios } = require('axios')
+const { PacProxyAgent: Silian_PacProxyAgent } = require('pac-proxy-agent')
+const Silian_http = require('http')
+const Silian_https = require('https')
+const Silian_tunnel = require('tunnel')
+const Silian_fs = require('fs')
+const Silian_path = require('path')
+const Silian_tmpPath = require('os').tmpdir()
+const Silian_anonymous_token = Silian_fs.readFileSync(
+  Silian_path.resolve(Silian_tmpPath, './anonymous_token'),
   'utf-8',
 )
-const { URLSearchParams, URL } = require('url')
+const { URLSearchParams: Silian_URLSearchParams, URL: Silian_URL } = require('url')
 // request.debug = true // 开启可看到更详细信息
 
-const chooseUserAgent = (ua = false) => {
-  const userAgentList = {
+const Silian_chooseUserAgent = (Silian_ua = false) => {
+  const Silian_userAgentList = {
     mobile: [
       // iOS 13.5.1 14.0 beta with safari
       'Mozilla/5.0 (iPhone; CPU iPhone OS 13_5_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.1.1 Mobile/15E148 Safari/604.1',
@@ -43,201 +43,201 @@ const chooseUserAgent = (ua = false) => {
       // Linux 就算了
     ],
   }
-  let realUserAgentList =
-    userAgentList[ua] || userAgentList.mobile.concat(userAgentList.pc)
-  return ['mobile', 'pc', false].indexOf(ua) > -1
-    ? realUserAgentList[Math.floor(Math.random() * realUserAgentList.length)]
-    : ua
+  let Silian_realUserAgentList =
+    Silian_userAgentList[Silian_ua] || Silian_userAgentList.mobile.concat(Silian_userAgentList.pc)
+  return ['mobile', 'pc', false].indexOf(Silian_ua) > -1
+    ? Silian_realUserAgentList[Math.floor(Math.random() * Silian_realUserAgentList.length)]
+    : Silian_ua
 }
-const createRequest = (method, url, data = {}, options) => {
-  return new Promise((resolve, reject) => {
-    let headers = { 'User-Agent': chooseUserAgent(options.ua) }
-    options.headers = options.headers || {}
-    headers = {
-      ...headers,
-      ...options.headers,
+const Silian_createRequest = (Silian_method, Silian_url, Silian_data = {}, Silian_options) => {
+  return new Promise((Silian_resolve, Silian_reject) => {
+    let Silian_headers = { 'User-Agent': Silian_chooseUserAgent(Silian_options.ua) }
+    Silian_options.headers = Silian_options.headers || {}
+    Silian_headers = {
+      ...Silian_headers,
+      ...Silian_options.headers,
     }
-    if (method.toUpperCase() === 'POST')
-      headers['Content-Type'] = 'application/x-www-form-urlencoded'
-    if (url.includes('music.163.com'))
-      headers['Referer'] = 'https://music.163.com'
-    let ip = options.realIP || options.ip || ''
+    if (Silian_method.toUpperCase() === 'POST')
+      Silian_headers['Content-Type'] = 'application/x-www-form-urlencoded'
+    if (Silian_url.includes('music.163.com'))
+      Silian_headers['Referer'] = 'https://music.163.com'
+    let Silian_ip = Silian_options.realIP || Silian_options.ip || ''
     // console.log(ip)
-    if (ip) {
-      headers['X-Real-IP'] = ip
-      headers['X-Forwarded-For'] = ip
+    if (Silian_ip) {
+      Silian_headers['X-Real-IP'] = Silian_ip
+      Silian_headers['X-Forwarded-For'] = Silian_ip
     }
     // headers['X-Real-IP'] = '118.88.88.88'
-    if (typeof options.cookie === 'object') {
-      options.cookie = {
-        ...options.cookie,
+    if (typeof Silian_options.cookie === 'object') {
+      Silian_options.cookie = {
+        ...Silian_options.cookie,
         __remember_me: true,
         // NMTID: crypto.randomBytes(16).toString('hex'),
-        _ntes_nuid: crypto.randomBytes(16).toString('hex'),
+        _ntes_nuid: Silian_crypto.randomBytes(16).toString('hex'),
       }
-      if (url.indexOf('login') === -1) {
-        options.cookie['NMTID'] = crypto.randomBytes(16).toString('hex')
+      if (Silian_url.indexOf('login') === -1) {
+        Silian_options.cookie['NMTID'] = Silian_crypto.randomBytes(16).toString('hex')
       }
-      if (!options.cookie.MUSIC_U) {
+      if (!Silian_options.cookie.MUSIC_U) {
         // 游客
-        if (!options.cookie.MUSIC_A) {
-          options.cookie.MUSIC_A = anonymous_token
+        if (!Silian_options.cookie.MUSIC_A) {
+          Silian_options.cookie.MUSIC_A = Silian_anonymous_token
         }
       }
-      headers['Cookie'] = Object.keys(options.cookie)
+      Silian_headers['Cookie'] = Object.keys(Silian_options.cookie)
         .map(
-          (key) =>
-            encodeURIComponent(key) +
+          (Silian_key) =>
+            encodeURIComponent(Silian_key) +
             '=' +
-            encodeURIComponent(options.cookie[key]),
+            encodeURIComponent(Silian_options.cookie[Silian_key]),
         )
         .join('; ')
-    } else if (options.cookie) {
-      headers['Cookie'] = options.cookie
+    } else if (Silian_options.cookie) {
+      Silian_headers['Cookie'] = Silian_options.cookie
     } else {
-      headers['Cookie'] = '__remember_me=true; NMTID=xxx'
+      Silian_headers['Cookie'] = '__remember_me=true; NMTID=xxx'
     }
     // console.log(options.cookie, headers['Cookie'])
-    if (options.crypto === 'weapi') {
-      headers['User-Agent'] =
+    if (Silian_options.crypto === 'weapi') {
+      Silian_headers['User-Agent'] =
         'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36 Edg/116.0.1938.69'
-      let csrfToken = (headers['Cookie'] || '').match(/_csrf=([^(;|$)]+)/)
-      data.csrf_token = csrfToken ? csrfToken[1] : ''
-      data = encrypt.weapi(data)
-      url = url.replace(/\w*api/, 'weapi')
-    } else if (options.crypto === 'linuxapi') {
-      data = encrypt.linuxapi({
-        method: method,
-        url: url.replace(/\w*api/, 'api'),
-        params: data,
+      let Silian_csrfToken = (Silian_headers['Cookie'] || '').match(/_csrf=([^(;|$)]+)/)
+      Silian_data.csrf_token = Silian_csrfToken ? Silian_csrfToken[1] : ''
+      Silian_data = Silian_encrypt.weapi(Silian_data)
+      Silian_url = Silian_url.replace(/\w*api/, 'weapi')
+    } else if (Silian_options.crypto === 'linuxapi') {
+      Silian_data = Silian_encrypt.linuxapi({
+        method: Silian_method,
+        url: Silian_url.replace(/\w*api/, 'api'),
+        params: Silian_data,
       })
-      headers['User-Agent'] =
+      Silian_headers['User-Agent'] =
         'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.90 Safari/537.36'
-      url = 'https://music.163.com/api/linux/forward'
-    } else if (options.crypto === 'eapi') {
-      const cookie = options.cookie || {}
-      const csrfToken = cookie['__csrf'] || ''
-      const header = {
-        osver: cookie.osver, //系统版本
-        deviceId: cookie.deviceId, //encrypt.base64.encode(imei + '\t02:00:00:00:00:00\t5106025eb79a5247\t70ffbaac7')
-        appver: cookie.appver || '8.9.70', // app版本
-        versioncode: cookie.versioncode || '140', //版本号
-        mobilename: cookie.mobilename, //设备model
-        buildver: cookie.buildver || Date.now().toString().substr(0, 10),
-        resolution: cookie.resolution || '1920x1080', //设备分辨率
-        __csrf: csrfToken,
-        os: cookie.os || 'android',
-        channel: cookie.channel,
+      Silian_url = 'https://music.163.com/api/linux/forward'
+    } else if (Silian_options.crypto === 'eapi') {
+      const Silian_cookie = Silian_options.cookie || {}
+      const Silian_csrfToken = Silian_cookie['__csrf'] || ''
+      const Silian_header = {
+        osver: Silian_cookie.osver, //系统版本
+        deviceId: Silian_cookie.deviceId, //encrypt.base64.encode(imei + '\t02:00:00:00:00:00\t5106025eb79a5247\t70ffbaac7')
+        appver: Silian_cookie.appver || '8.9.70', // app版本
+        versioncode: Silian_cookie.versioncode || '140', //版本号
+        mobilename: Silian_cookie.mobilename, //设备model
+        buildver: Silian_cookie.buildver || Date.now().toString().substr(0, 10),
+        resolution: Silian_cookie.resolution || '1920x1080', //设备分辨率
+        __csrf: Silian_csrfToken,
+        os: Silian_cookie.os || 'android',
+        channel: Silian_cookie.channel,
         requestId: `${Date.now()}_${Math.floor(Math.random() * 1000)
           .toString()
           .padStart(4, '0')}`,
       }
-      if (cookie.MUSIC_U) header['MUSIC_U'] = cookie.MUSIC_U
-      if (cookie.MUSIC_A) header['MUSIC_A'] = cookie.MUSIC_A
-      headers['Cookie'] = Object.keys(header)
+      if (Silian_cookie.MUSIC_U) Silian_header['MUSIC_U'] = Silian_cookie.MUSIC_U
+      if (Silian_cookie.MUSIC_A) Silian_header['MUSIC_A'] = Silian_cookie.MUSIC_A
+      Silian_headers['Cookie'] = Object.keys(Silian_header)
         .map(
-          (key) =>
-            encodeURIComponent(key) + '=' + encodeURIComponent(header[key]),
+          (Silian_key) =>
+            encodeURIComponent(Silian_key) + '=' + encodeURIComponent(Silian_header[Silian_key]),
         )
         .join('; ')
-      data.header = header
-      data = encrypt.eapi(options.url, data)
-      url = url.replace(/\w*api/, 'eapi')
+      Silian_data.header = Silian_header
+      Silian_data = Silian_encrypt.eapi(Silian_options.url, Silian_data)
+      Silian_url = Silian_url.replace(/\w*api/, 'eapi')
     }
-    const answer = { status: 500, body: {}, cookie: [] }
-    let settings = {
-      method: method,
-      url: url,
-      headers: headers,
-      data: new URLSearchParams(data).toString(),
-      httpAgent: new http.Agent({ keepAlive: true }),
-      httpsAgent: new https.Agent({ keepAlive: true }),
+    const Silian_answer = { status: 500, body: {}, cookie: [] }
+    let Silian_settings = {
+      method: Silian_method,
+      url: Silian_url,
+      headers: Silian_headers,
+      data: new Silian_URLSearchParams(Silian_data).toString(),
+      httpAgent: new Silian_http.Agent({ keepAlive: true }),
+      httpsAgent: new Silian_https.Agent({ keepAlive: true }),
     }
 
-    if (options.crypto === 'eapi') settings.encoding = null
+    if (Silian_options.crypto === 'eapi') Silian_settings.encoding = null
 
-    if (options.proxy) {
-      if (options.proxy.indexOf('pac') > -1) {
-        settings.httpAgent = new PacProxyAgent(options.proxy)
-        settings.httpsAgent = new PacProxyAgent(options.proxy)
+    if (Silian_options.proxy) {
+      if (Silian_options.proxy.indexOf('pac') > -1) {
+        Silian_settings.httpAgent = new Silian_PacProxyAgent(Silian_options.proxy)
+        Silian_settings.httpsAgent = new Silian_PacProxyAgent(Silian_options.proxy)
       } else {
-        const purl = new URL(options.proxy)
-        if (purl.hostname) {
-          const agent = tunnel[
-            purl.protocol === 'https' ? 'httpsOverHttp' : 'httpOverHttp'
+        const Silian_purl = new Silian_URL(Silian_options.proxy)
+        if (Silian_purl.hostname) {
+          const Silian_agent = Silian_tunnel[
+            Silian_purl.protocol === 'https' ? 'httpsOverHttp' : 'httpOverHttp'
           ]({
             proxy: {
-              host: purl.hostname,
-              port: purl.port || 80,
+              host: Silian_purl.hostname,
+              port: Silian_purl.port || 80,
               proxyAuth:
-                purl.username && purl.password
-                  ? purl.username + ':' + purl.password
+                Silian_purl.username && Silian_purl.password
+                  ? Silian_purl.username + ':' + Silian_purl.password
                   : '',
             },
           })
-          settings.httpsAgent = agent
-          settings.httpAgent = agent
-          settings.proxy = false
+          Silian_settings.httpsAgent = Silian_agent
+          Silian_settings.httpAgent = Silian_agent
+          Silian_settings.proxy = false
         } else {
           console.error('代理配置无效,不使用代理')
         }
       }
     } else {
-      settings.proxy = false
+      Silian_settings.proxy = false
     }
-    if (options.crypto === 'eapi') {
-      settings = {
-        ...settings,
+    if (Silian_options.crypto === 'eapi') {
+      Silian_settings = {
+        ...Silian_settings,
         responseType: 'arraybuffer',
       }
     }
-    axios(settings)
-      .then((res) => {
-        const body = res.data
-        answer.cookie = (res.headers['set-cookie'] || []).map((x) =>
-          x.replace(/\s*Domain=[^(;|$)]+;*/, ''),
+    Silian_axios(Silian_settings)
+      .then((Silian_res) => {
+        const Silian_body = Silian_res.data
+        Silian_answer.cookie = (Silian_res.headers['set-cookie'] || []).map((Silian_x) =>
+          Silian_x.replace(/\s*Domain=[^(;|$)]+;*/, ''),
         )
         try {
-          if (options.crypto === 'eapi') {
-            answer.body = JSON.parse(encrypt.decrypt(body).toString())
+          if (Silian_options.crypto === 'eapi') {
+            Silian_answer.body = JSON.parse(Silian_encrypt.decrypt(Silian_body).toString())
           } else {
-            answer.body = body
+            Silian_answer.body = Silian_body
           }
-          if (answer.body.code) {
-            answer.body.code = Number(answer.body.code)
+          if (Silian_answer.body.code) {
+            Silian_answer.body.code = Number(Silian_answer.body.code)
           }
 
-          answer.status = Number(answer.body.code || res.status)
+          Silian_answer.status = Number(Silian_answer.body.code || Silian_res.status)
           if (
-            [201, 302, 400, 502, 800, 801, 802, 803].indexOf(answer.body.code) >
+            [201, 302, 400, 502, 800, 801, 802, 803].indexOf(Silian_answer.body.code) >
             -1
           ) {
             // 特殊状态码
-            answer.status = 200
+            Silian_answer.status = 200
           }
-        } catch (e) {
+        } catch (Silian_e) {
           // console.log(e)
           try {
-            answer.body = JSON.parse(body.toString())
-          } catch (err) {
+            Silian_answer.body = JSON.parse(Silian_body.toString())
+          } catch (Silian_err) {
             // console.log(err)
             // can't decrypt and can't parse directly
-            answer.body = body
+            Silian_answer.body = Silian_body
           }
-          answer.status = res.status
+          Silian_answer.status = Silian_res.status
         }
 
-        answer.status =
-          100 < answer.status && answer.status < 600 ? answer.status : 400
-        if (answer.status === 200) resolve(answer)
-        else reject(answer)
+        Silian_answer.status =
+          100 < Silian_answer.status && Silian_answer.status < 600 ? Silian_answer.status : 400
+        if (Silian_answer.status === 200) Silian_resolve(Silian_answer)
+        else Silian_reject(Silian_answer)
       })
-      .catch((err) => {
-        answer.status = 502
-        answer.body = { code: 502, msg: err }
-        reject(answer)
+      .catch((Silian_err) => {
+        Silian_answer.status = 502
+        Silian_answer.body = { code: 502, msg: Silian_err }
+        Silian_reject(Silian_answer)
       })
   })
 }
 
-module.exports = createRequest
+module.exports = Silian_createRequest

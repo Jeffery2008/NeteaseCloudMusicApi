@@ -1,20 +1,20 @@
 // 检测手机号码是否已注册
 
-module.exports = (query, request) => {
-  const data = {
-    cellphone: query.phone,
-    countrycode: query.countrycode,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    cellphone: Silian_query.phone,
+    countrycode: Silian_query.countrycode,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/eapi/cellphone/existence/check`,
-    data,
+    Silian_data,
     {
       crypto: 'eapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
       url: '/api/cellphone/existence/check',
-      realIP: query.realIP,
+      realIP: Silian_query.realIP,
     },
   )
 }

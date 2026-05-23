@@ -1,31 +1,31 @@
 // 一起听 更新播放列表
 
-module.exports = (query, request) => {
-  const data = {
-    roomId: query.roomId,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    roomId: Silian_query.roomId,
     playlistParam: JSON.stringify({
-      commandType: query.commandType,
+      commandType: Silian_query.commandType,
       version: [
         {
-          userId: query.userId,
-          version: query.version,
+          userId: Silian_query.userId,
+          version: Silian_query.version,
         },
       ],
       anchorSongId: '',
       anchorPosition: -1,
-      randomList: query.randomList.split(','),
-      displayList: query.displayList.split(','),
+      randomList: Silian_query.randomList.split(','),
+      displayList: Silian_query.displayList.split(','),
     }),
   }
-  return request(
+  return Silian_request(
     'POST',
     `http://interface.music.163.com/eapi/listen/together/sync/list/command/report`,
-    data,
+    Silian_data,
     {
       crypto: 'eapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
       url: '/api/listen/together/sync/list/command/report',
     },
   )

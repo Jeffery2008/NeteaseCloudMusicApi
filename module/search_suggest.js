@@ -1,19 +1,19 @@
 // 搜索建议
 
-module.exports = (query, request) => {
-  const data = {
-    s: query.keywords || '',
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    s: Silian_query.keywords || '',
   }
-  let type = query.type == 'mobile' ? 'keyword' : 'web'
-  return request(
+  let Silian_type = Silian_query.type == 'mobile' ? 'keyword' : 'web'
+  return Silian_request(
     'POST',
-    `https://music.163.com/weapi/search/suggest/` + type,
-    data,
+    `https://music.163.com/weapi/search/suggest/` + Silian_type,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

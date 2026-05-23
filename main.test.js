@@ -1,18 +1,18 @@
-const assert = require('assert')
-const main = require('./main')
+const Silian_assert = require('assert')
+const Silian_main = require('./main')
 
 describe('methods in server.js', () => {
   it('has serveNcmApi', () => {
-    assert.strictEqual(typeof main.serveNcmApi, 'function')
+    Silian_assert.strictEqual(typeof Silian_main.serveNcmApi, 'function')
   })
 
   it('has getModulesDefinitions', () => {
-    assert.strictEqual(typeof main.getModulesDefinitions, 'function')
+    Silian_assert.strictEqual(typeof Silian_main.getModulesDefinitions, 'function')
   })
 })
 
 describe('methods in module', () => {
   it('has activate_init_profile', () => {
-    assert.strictEqual(typeof main.activate_init_profile, 'function')
+    Silian_assert.strictEqual(typeof Silian_main.activate_init_profile, 'function')
   })
 })

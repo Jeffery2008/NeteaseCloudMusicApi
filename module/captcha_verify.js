@@ -1,20 +1,20 @@
 // 校验验证码
 
-module.exports = (query, request) => {
-  const data = {
-    ctcode: query.ctcode || '86',
-    cellphone: query.phone,
-    captcha: query.captcha,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    ctcode: Silian_query.ctcode || '86',
+    cellphone: Silian_query.phone,
+    captcha: Silian_query.captcha,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/weapi/sms/captcha/verify`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

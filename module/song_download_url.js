@@ -1,19 +1,19 @@
 // 获取客户端歌曲下载链接
 
-module.exports = (query, request) => {
-  const data = {
-    id: query.id,
-    br: parseInt(query.br || 999000),
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    id: Silian_query.id,
+    br: parseInt(Silian_query.br || 999000),
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://interface.music.163.com/eapi/song/enhance/download/url`,
-    data,
+    Silian_data,
     {
       crypto: 'eapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
       url: '/api/song/enhance/download/url',
     },
   )

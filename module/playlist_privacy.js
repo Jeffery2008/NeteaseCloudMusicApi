@@ -1,19 +1,19 @@
 // 公开隐私歌单
 
-module.exports = (query, request) => {
-  const data = {
-    id: query.id,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    id: Silian_query.id,
     privacy: 0,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://interface.music.163.com/eapi/playlist/update/privacy`,
-    data,
+    Silian_data,
     {
       crypto: 'eapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
       url: '/api/playlist/update/privacy',
     },
   )

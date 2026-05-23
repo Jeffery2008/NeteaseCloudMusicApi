@@ -1,21 +1,21 @@
 // 私信内容
 
-module.exports = (query, request) => {
-  const data = {
-    userId: query.uid,
-    limit: query.limit || 30,
-    time: query.before || 0,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    userId: Silian_query.uid,
+    limit: Silian_query.limit || 30,
+    time: Silian_query.before || 0,
     total: 'true',
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/api/msg/private/history`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

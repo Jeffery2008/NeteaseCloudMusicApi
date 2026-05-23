@@ -1,20 +1,20 @@
 // 更新歌单名
 
-module.exports = (query, request) => {
-  const data = {
-    id: query.id,
-    name: query.name,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    id: Silian_query.id,
+    name: Silian_query.name,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://interface3.music.163.com/eapi/playlist/update/name`,
-    data,
+    Silian_data,
     {
       crypto: 'eapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
       url: '/api/playlist/update/name',
-      realIP: query.realIP,
+      realIP: Silian_query.realIP,
     },
   )
 }

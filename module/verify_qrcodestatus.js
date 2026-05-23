@@ -1,17 +1,17 @@
-module.exports = async (query, request) => {
-  const data = {
-    qrCode: query.qr,
+module.exports = async (Silian_query, Silian_request) => {
+  const Silian_data = {
+    qrCode: Silian_query.qr,
   }
-  const res = await request(
+  const Silian_res = await Silian_request(
     'POST',
     `https://music.163.com/weapi/frontrisk/verify/qrcodestatus`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
-  return res
+  return Silian_res
 }

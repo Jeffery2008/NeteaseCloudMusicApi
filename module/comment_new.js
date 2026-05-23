@@ -1,47 +1,47 @@
-const { resourceTypeMap } = require('../util/config.json')
+const { resourceTypeMap: Silian_resourceTypeMap } = require('../util/config.json')
 // 评论
 
-module.exports = (query, request) => {
-  query.cookie.os = 'pc'
-  query.type = resourceTypeMap[query.type]
-  const threadId = query.type + query.id
-  const pageSize = query.pageSize || 20
-  const pageNo = query.pageNo || 1
-  let sortType = Number(query.sortType) || 99
-  if (sortType === 1) {
-    sortType = 99
+module.exports = (Silian_query, Silian_request) => {
+  Silian_query.cookie.os = 'pc'
+  Silian_query.type = Silian_resourceTypeMap[Silian_query.type]
+  const Silian_threadId = Silian_query.type + Silian_query.id
+  const Silian_pageSize = Silian_query.pageSize || 20
+  const Silian_pageNo = Silian_query.pageNo || 1
+  let Silian_sortType = Number(Silian_query.sortType) || 99
+  if (Silian_sortType === 1) {
+    Silian_sortType = 99
   }
-  let cursor = ''
-  switch (sortType) {
+  let Silian_cursor = ''
+  switch (Silian_sortType) {
     case 99:
-      cursor = (pageNo - 1) * pageSize
+      Silian_cursor = (Silian_pageNo - 1) * Silian_pageSize
       break
     case 2:
-      cursor = 'normalHot#' + (pageNo - 1) * pageSize
+      Silian_cursor = 'normalHot#' + (Silian_pageNo - 1) * Silian_pageSize
       break
     case 3:
-      cursor = query.cursor || '0'
+      Silian_cursor = Silian_query.cursor || '0'
       break
     default:
       break
   }
-  const data = {
-    threadId: threadId,
-    pageNo,
-    showInner: query.showInner || true,
-    pageSize,
-    cursor: cursor,
-    sortType: sortType, //99:按推荐排序,2:按热度排序,3:按时间排序
+  const Silian_data = {
+    threadId: Silian_threadId,
+    pageNo: Silian_pageNo,
+    showInner: Silian_query.showInner || true,
+    pageSize: Silian_pageSize,
+    cursor: Silian_cursor,
+    sortType: Silian_sortType, //99:按推荐排序,2:按热度排序,3:按时间排序
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/api/v2/resource/comments`,
-    data,
+    Silian_data,
     {
       crypto: 'eapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
       url: '/api/v2/resource/comments',
     },
   )

@@ -1,21 +1,21 @@
 // 推荐新歌
 
-module.exports = (query, request) => {
-  query.cookie.os = 'pc'
-  const data = {
+module.exports = (Silian_query, Silian_request) => {
+  Silian_query.cookie.os = 'pc'
+  const Silian_data = {
     type: 'recommend',
-    limit: query.limit || 10,
-    areaId: query.areaId || 0,
+    limit: Silian_query.limit || 10,
+    areaId: Silian_query.areaId || 0,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/api/personalized/newsong`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

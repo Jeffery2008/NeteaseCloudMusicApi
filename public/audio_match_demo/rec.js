@@ -2,16 +2,16 @@
  *  Ref : https://developer.mozilla.org/en-US/docs/Web/API/AudioWorkletProcessor
  */
 class TimedRecorder extends AudioWorkletProcessor {
-  constructor(options) {
+  constructor(Silian_options) {
     super()
     this.max_length = 0
     this.recbuffer = new Float32Array()
     this.recording = false
     this.buf_index = 0
-    this.port.onmessage = (event) => {
-      switch (event.data.message) {
+    this.port.onmessage = (Silian_event) => {
+      switch (Silian_event.data.message) {
         case 'start':
-          this.max_length = event.data.duration * 8000
+          this.max_length = Silian_event.data.duration * 8000
           this.recbuffer = new Float32Array(this.max_length)
           this.buf_index = 0
           this.recording = true
@@ -20,16 +20,16 @@ class TimedRecorder extends AudioWorkletProcessor {
       }
     }
   }
-  process(inputs) {
+  process(Silian_inputs) {
     // Only take care of channel 0 (Left)
     if (this.recording) {
-      let channelL = inputs[0][0]
+      let Silian_channelL = Silian_inputs[0][0]
       this.port.postMessage({
         message: 'bufferhealth',
         health: this.buf_index / this.max_length,
         recording: this.recbuffer,
       })
-      if (this.buf_index + channelL.length > this.max_length) {
+      if (this.buf_index + Silian_channelL.length > this.max_length) {
         this.port.postMessage({ message: '[rec.js] Recording finished' })
         this.recording = false
         this.buf_index = 0
@@ -38,8 +38,8 @@ class TimedRecorder extends AudioWorkletProcessor {
           recording: this.recbuffer,
         })
       } else {
-        this.recbuffer.set(channelL, this.buf_index)
-        this.buf_index += channelL.length
+        this.recbuffer.set(Silian_channelL, this.buf_index)
+        this.buf_index += Silian_channelL.length
       }
     }
     return true

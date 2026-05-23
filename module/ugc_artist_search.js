@@ -1,20 +1,20 @@
 // 搜索歌手
 // 可传关键字或者歌手id
-const crypto = require('crypto')
-module.exports = (query, request) => {
-  const data = {
-    keyword: query.keyword,
-    limit: query.limit || 40,
+const Silian_crypto = require('crypto')
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    keyword: Silian_query.keyword,
+    limit: Silian_query.limit || 40,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/api/rep/ugc/artist/search`,
-    data,
+    Silian_data,
     {
       crypto: 'eapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
       url: '/api/rep/ugc/artist/search',
     },
   )

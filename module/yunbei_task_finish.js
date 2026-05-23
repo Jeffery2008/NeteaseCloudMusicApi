@@ -1,17 +1,17 @@
-module.exports = (query, request) => {
-  const data = {
-    userTaskId: query.userTaskId,
-    depositCode: query.depositCode || '0',
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    userTaskId: Silian_query.userTaskId,
+    depositCode: Silian_query.depositCode || '0',
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/api/usertool/task/point/receive`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

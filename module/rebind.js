@@ -1,21 +1,21 @@
 // 更换手机
 
-module.exports = (query, request) => {
-  const data = {
-    captcha: query.captcha,
-    phone: query.phone,
-    oldcaptcha: query.oldcaptcha,
-    ctcode: query.ctcode || '86',
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    captcha: Silian_query.captcha,
+    phone: Silian_query.phone,
+    oldcaptcha: Silian_query.oldcaptcha,
+    ctcode: Silian_query.ctcode || '86',
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/api/user/replaceCellphone`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

@@ -1,42 +1,42 @@
 // 通过传过来的歌单id拿到所有歌曲数据
 // 支持传递参数limit来限制获取歌曲的数据数量 例如: /playlist/track/all?id=7044354223&limit=10
 
-module.exports = (query, request) => {
-  const data = {
-    id: query.id,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    id: Silian_query.id,
     n: 100000,
-    s: query.s || 8,
+    s: Silian_query.s || 8,
   }
   //不放在data里面避免请求带上无用的数据
-  let limit = parseInt(query.limit) || Infinity
-  let offset = parseInt(query.offset) || 0
+  let Silian_limit = parseInt(Silian_query.limit) || Infinity
+  let Silian_offset = parseInt(Silian_query.offset) || 0
 
-  return request('POST', `https://music.163.com/api/v6/playlist/detail`, data, {
+  return Silian_request('POST', `https://music.163.com/api/v6/playlist/detail`, Silian_data, {
     crypto: 'api',
-    cookie: query.cookie,
-    proxy: query.proxy,
-    realIP: query.realIP,
-  }).then((res) => {
-    let trackIds = res.body.playlist.trackIds
-    let idsData = {
+    cookie: Silian_query.cookie,
+    proxy: Silian_query.proxy,
+    realIP: Silian_query.realIP,
+  }).then((Silian_res) => {
+    let Silian_trackIds = Silian_res.body.playlist.trackIds
+    let Silian_idsData = {
       c:
         '[' +
-        trackIds
-          .slice(offset, offset + limit)
-          .map((item) => '{"id":' + item.id + '}')
+        Silian_trackIds
+          .slice(Silian_offset, Silian_offset + Silian_limit)
+          .map((Silian_item) => '{"id":' + Silian_item.id + '}')
           .join(',') +
         ']',
     }
 
-    return request(
+    return Silian_request(
       'POST',
       `https://music.163.com/api/v3/song/detail`,
-      idsData,
+      Silian_idsData,
       {
         crypto: 'weapi',
-        cookie: query.cookie,
-        proxy: query.proxy,
-        realIP: query.realIP,
+        cookie: Silian_query.cookie,
+        proxy: Silian_query.proxy,
+        realIP: Silian_query.realIP,
       },
     )
   })

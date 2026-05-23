@@ -1,15 +1,15 @@
 // 收藏与取消收藏MV
 
-module.exports = (query, request) => {
-  query.t = query.t == 1 ? 'sub' : 'unsub'
-  const data = {
-    mvId: query.mvid,
-    mvIds: '["' + query.mvid + '"]',
+module.exports = (Silian_query, Silian_request) => {
+  Silian_query.t = Silian_query.t == 1 ? 'sub' : 'unsub'
+  const Silian_data = {
+    mvId: Silian_query.mvid,
+    mvIds: '["' + Silian_query.mvid + '"]',
   }
-  return request('POST', `https://music.163.com/weapi/mv/${query.t}`, data, {
+  return Silian_request('POST', `https://music.163.com/weapi/mv/${Silian_query.t}`, Silian_data, {
     crypto: 'weapi',
-    cookie: query.cookie,
-    proxy: query.proxy,
-    realIP: query.realIP,
+    cookie: Silian_query.cookie,
+    proxy: Silian_query.proxy,
+    realIP: Silian_query.realIP,
   })
 }

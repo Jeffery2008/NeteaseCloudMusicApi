@@ -1,11 +1,11 @@
-module.exports = (query, request) => {
-  const data = {
-    nicknames: query.nicknames,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    nicknames: Silian_query.nicknames,
   }
-  return request('POST', `https://music.163.com/api/user/getUserIds`, data, {
+  return Silian_request('POST', `https://music.163.com/api/user/getUserIds`, Silian_data, {
     crypto: 'weapi',
-    cookie: query.cookie,
-    proxy: query.proxy,
-    realIP: query.realIP,
+    cookie: Silian_query.cookie,
+    proxy: Silian_query.proxy,
+    realIP: Silian_query.realIP,
   })
 }

@@ -17,21 +17,21 @@
     initial 取值 a-z/A-Z
 */
 
-module.exports = (query, request) => {
-  const data = {
-    initial: isNaN(query.initial)
-      ? (query.initial || '').toUpperCase().charCodeAt() || undefined
-      : query.initial,
-    offset: query.offset || 0,
-    limit: query.limit || 30,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    initial: isNaN(Silian_query.initial)
+      ? (Silian_query.initial || '').toUpperCase().charCodeAt() || undefined
+      : Silian_query.initial,
+    offset: Silian_query.offset || 0,
+    limit: Silian_query.limit || 30,
     total: true,
-    type: query.type || '1',
-    area: query.area,
+    type: Silian_query.type || '1',
+    area: Silian_query.area,
   }
-  return request('POST', `https://music.163.com/api/v1/artist/list`, data, {
+  return Silian_request('POST', `https://music.163.com/api/v1/artist/list`, Silian_data, {
     crypto: 'weapi',
-    cookie: query.cookie,
-    proxy: query.proxy,
-    realIP: query.realIP,
+    cookie: Silian_query.cookie,
+    proxy: Silian_query.proxy,
+    realIP: Silian_query.realIP,
   })
 }

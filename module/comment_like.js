@@ -1,26 +1,26 @@
-const { resourceTypeMap } = require('../util/config.json')
+const { resourceTypeMap: Silian_resourceTypeMap } = require('../util/config.json')
 // 点赞与取消点赞评论
 
-module.exports = (query, request) => {
-  query.cookie.os = 'pc'
-  query.t = query.t == 1 ? 'like' : 'unlike'
-  query.type = resourceTypeMap[query.type]
-  const data = {
-    threadId: query.type + query.id,
-    commentId: query.cid,
+module.exports = (Silian_query, Silian_request) => {
+  Silian_query.cookie.os = 'pc'
+  Silian_query.t = Silian_query.t == 1 ? 'like' : 'unlike'
+  Silian_query.type = Silian_resourceTypeMap[Silian_query.type]
+  const Silian_data = {
+    threadId: Silian_query.type + Silian_query.id,
+    commentId: Silian_query.cid,
   }
-  if (query.type == 'A_EV_2_') {
-    data.threadId = query.threadId
+  if (Silian_query.type == 'A_EV_2_') {
+    Silian_data.threadId = Silian_query.threadId
   }
-  return request(
+  return Silian_request(
     'POST',
-    `https://music.163.com/weapi/v1/comment/${query.t}`,
-    data,
+    `https://music.163.com/weapi/v1/comment/${Silian_query.t}`,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

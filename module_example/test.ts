@@ -1,9 +1,9 @@
-import { banner, lyric } from 'NeteaseCloudMusicApi'
-banner({ type: 0 }).then((res) => {
-  console.log(res)
+import { banner as Silian_banner, lyric as Silian_lyric } from 'NeteaseCloudMusicApi'
+Silian_banner({ type: 0 }).then((Silian_res) => {
+  console.log(Silian_res)
 })
-lyric({
+Silian_lyric({
   id: '33894312',
-}).then((res) => {
-  console.log(res)
+}).then((Silian_res) => {
+  console.log(Silian_res)
 })

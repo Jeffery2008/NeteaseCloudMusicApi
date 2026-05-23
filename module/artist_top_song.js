@@ -1,12 +1,12 @@
 // 歌手热门 50 首歌曲
-module.exports = (query, request) => {
-  const data = {
-    id: query.id,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    id: Silian_query.id,
   }
-  return request('POST', `https://music.163.com/api/artist/top/song`, data, {
+  return Silian_request('POST', `https://music.163.com/api/artist/top/song`, Silian_data, {
     crypto: 'weapi',
-    cookie: query.cookie,
-    proxy: query.proxy,
-    realIP: query.realIP,
+    cookie: Silian_query.cookie,
+    proxy: Silian_query.proxy,
+    realIP: Silian_query.realIP,
   })
 }

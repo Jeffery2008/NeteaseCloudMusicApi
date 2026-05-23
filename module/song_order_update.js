@@ -1,22 +1,22 @@
 // 更新歌曲顺序
 
-module.exports = (query, request) => {
-  const data = {
-    pid: query.pid,
-    trackIds: query.ids,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    pid: Silian_query.pid,
+    trackIds: Silian_query.ids,
     op: 'update',
   }
 
-  return request(
+  return Silian_request(
     'POST',
     `http://interface.music.163.com/api/playlist/manipulate/tracks`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
       url: '/api/playlist/desc/update',
-      realIP: query.realIP,
+      realIP: Silian_query.realIP,
     },
   )
 }

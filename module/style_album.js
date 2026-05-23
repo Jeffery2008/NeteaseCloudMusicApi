@@ -1,21 +1,21 @@
 // 曲风-专辑
 
-module.exports = (query, request) => {
-  const data = {
-    cursor: query.cursor || 0,
-    size: query.size || 20,
-    tagId: query.tagId,
-    sort: query.sort || 0,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    cursor: Silian_query.cursor || 0,
+    size: Silian_query.size || 20,
+    tagId: Silian_query.tagId,
+    sort: Silian_query.sort || 0,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/api/style-tag/home/album`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

@@ -1,26 +1,26 @@
-const assert = require('assert')
-const { default: axios } = require('axios')
-const host = global.host || 'http://localhost:3000'
-const config = require('../util/config.json')
+const Silian_assert = require('assert')
+const { default: Silian_axios } = require('axios')
+const Silian_host = global.host || 'http://localhost:3000'
+const Silian_config = require('../util/config.json')
 describe('测试获取歌词是否正常', () => {
-  it('数据应该有 lrc 字段', (done) => {
-    const qs = {
+  it('数据应该有 lrc 字段', (Silian_done) => {
+    const Silian_qs = {
       id: 347230,
       realIP: '116.25.146.177',
     }
 
-    axios
-      .get(`${host}/lyric`, {
-        params: qs,
+    Silian_axios
+      .get(`${Silian_host}/lyric`, {
+        params: Silian_qs,
       })
-      .then(({ status, data }) => {
-        if (status == 200) {
-          assert(typeof data.lrc !== 'undefined')
+      .then(({ status: Silian_status, data: Silian_data }) => {
+        if (Silian_status == 200) {
+          Silian_assert(typeof Silian_data.lrc !== 'undefined')
         }
-        done()
+        Silian_done()
       })
-      .catch((err) => {
-        done(err)
+      .catch((Silian_err) => {
+        Silian_done(Silian_err)
       })
   })
 })

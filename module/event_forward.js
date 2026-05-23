@@ -1,16 +1,16 @@
 ﻿// 转发动态
 
-module.exports = (query, request) => {
-  query.cookie.os = 'pc'
-  const data = {
-    forwards: query.forwards,
-    id: query.evId,
-    eventUserId: query.uid,
+module.exports = (Silian_query, Silian_request) => {
+  Silian_query.cookie.os = 'pc'
+  const Silian_data = {
+    forwards: Silian_query.forwards,
+    id: Silian_query.evId,
+    eventUserId: Silian_query.uid,
   }
-  return request('POST', `https://music.163.com/weapi/event/forward`, data, {
+  return Silian_request('POST', `https://music.163.com/weapi/event/forward`, Silian_data, {
     crypto: 'weapi',
-    cookie: query.cookie,
-    proxy: query.proxy,
-    realIP: query.realIP,
+    cookie: Silian_query.cookie,
+    proxy: Silian_query.proxy,
+    realIP: Silian_query.realIP,
   })
 }

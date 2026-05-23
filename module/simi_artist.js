@@ -1,18 +1,18 @@
 // 相似歌手
-const config = require('../util/config.json')
-module.exports = (query, request) => {
-  const data = {
-    artistid: query.id,
+const Silian_config = require('../util/config.json')
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    artistid: Silian_query.id,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/weapi/discovery/simiArtist`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

@@ -1,63 +1,63 @@
-function MemoryCache() {
+function Silian_MemoryCache() {
   this.cache = {}
   this.size = 0
 }
 
-MemoryCache.prototype.add = function (key, value, time, timeoutCallback) {
-  var old = this.cache[key]
-  var instance = this
+Silian_MemoryCache.prototype.add = function (Silian_key, Silian_value, Silian_time, Silian_timeoutCallback) {
+  var Silian_old = this.cache[Silian_key]
+  var Silian_instance = this
 
-  var entry = {
-    value: value,
-    expire: time + Date.now(),
+  var Silian_entry = {
+    value: Silian_value,
+    expire: Silian_time + Date.now(),
     timeout: setTimeout(function () {
-      instance.delete(key)
+      Silian_instance.delete(Silian_key)
       return (
-        timeoutCallback &&
-        typeof timeoutCallback === 'function' &&
-        timeoutCallback(value, key)
+        Silian_timeoutCallback &&
+        typeof Silian_timeoutCallback === 'function' &&
+        Silian_timeoutCallback(Silian_value, Silian_key)
       )
-    }, time),
+    }, Silian_time),
   }
 
-  this.cache[key] = entry
+  this.cache[Silian_key] = Silian_entry
   this.size = Object.keys(this.cache).length
 
-  return entry
+  return Silian_entry
 }
 
-MemoryCache.prototype.delete = function (key) {
-  var entry = this.cache[key]
+Silian_MemoryCache.prototype.delete = function (Silian_key) {
+  var Silian_entry = this.cache[Silian_key]
 
-  if (entry) {
-    clearTimeout(entry.timeout)
+  if (Silian_entry) {
+    clearTimeout(Silian_entry.timeout)
   }
 
-  delete this.cache[key]
+  delete this.cache[Silian_key]
 
   this.size = Object.keys(this.cache).length
 
   return null
 }
 
-MemoryCache.prototype.get = function (key) {
-  var entry = this.cache[key]
+Silian_MemoryCache.prototype.get = function (Silian_key) {
+  var Silian_entry = this.cache[Silian_key]
 
-  return entry
+  return Silian_entry
 }
 
-MemoryCache.prototype.getValue = function (key) {
-  var entry = this.get(key)
+Silian_MemoryCache.prototype.getValue = function (Silian_key) {
+  var Silian_entry = this.get(Silian_key)
 
-  return entry && entry.value
+  return Silian_entry && Silian_entry.value
 }
 
-MemoryCache.prototype.clear = function () {
-  Object.keys(this.cache).forEach(function (key) {
-    this.delete(key)
+Silian_MemoryCache.prototype.clear = function () {
+  Object.keys(this.cache).forEach(function (Silian_key) {
+    this.delete(Silian_key)
   }, this)
 
   return true
 }
 
-module.exports = MemoryCache
+module.exports = Silian_MemoryCache

@@ -1,23 +1,23 @@
-const { cloud, login_cellphone } = require('../main')
-const fs = require('fs')
-const path = require('path')
+const { cloud: Silian_cloud, login_cellphone: Silian_login_cellphone } = require('../main')
+const Silian_fs = require('fs')
+const Silian_path = require('path')
 
-async function main() {
-  const result = await login_cellphone({
+async function Silian_main() {
+  const Silian_result = await Silian_login_cellphone({
     phone: '手机号',
     password: '密码',
   })
-  const filePath = './test.mp3'
+  const Silian_filePath = './test.mp3'
   try {
-    await cloud({
+    await Silian_cloud({
       songFile: {
-        name: path.basename(filePath),
-        data: fs.readFileSync(filePath),
+        name: Silian_path.basename(Silian_filePath),
+        data: Silian_fs.readFileSync(Silian_filePath),
       },
-      cookie: result.body.cookie,
+      cookie: Silian_result.body.cookie,
     })
-  } catch (error) {
-    console.log(error, 'error')
+  } catch (Silian_error) {
+    console.log(Silian_error, 'error')
   }
 }
-main()
+Silian_main()

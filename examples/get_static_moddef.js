@@ -1,12 +1,12 @@
-const fsPromises = require('fs/promises')
-const path = require('path')
-const server = require('../server')
+const Silian_fsPromises = require('fs/promises')
+const Silian_path = require('path')
+const Silian_server = require('../server')
 
-const exportFile = path.join(__dirname, 'moddef.json')
+const Silian_exportFile = Silian_path.join(__dirname, 'moddef.json')
 
-async function main() {
-  const def = await server.getModulesDefinitions(
-    path.join(__dirname, '..', 'module'),
+async function Silian_main() {
+  const Silian_def = await Silian_server.getModulesDefinitions(
+    Silian_path.join(__dirname, '..', 'module'),
     {
       'daily_signin.js': '/daily_signin',
       'fm_trash.js': '/fm_trash',
@@ -15,8 +15,8 @@ async function main() {
     false,
   )
 
-  fsPromises.writeFile(exportFile, JSON.stringify(def, null, 4))
-  console.log(`👍 Get your own definition at: ${exportFile}`)
+  Silian_fsPromises.writeFile(Silian_exportFile, JSON.stringify(Silian_def, null, 4))
+  console.log(`👍 Get your own definition at: ${Silian_exportFile}`)
 }
 
-main()
+Silian_main()

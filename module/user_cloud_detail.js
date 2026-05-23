@@ -1,19 +1,19 @@
 // 云盘数据详情
 
-module.exports = (query, request) => {
-  const id = query.id.replace(/\s/g, '').split(',')
-  const data = {
-    songIds: id,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_id = Silian_query.id.replace(/\s/g, '').split(',')
+  const Silian_data = {
+    songIds: Silian_id,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/weapi/v1/cloud/get/byids`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

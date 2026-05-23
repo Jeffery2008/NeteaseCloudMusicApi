@@ -1,22 +1,22 @@
-module.exports = (query, request) => {
-  query.cookie.os = 'ios'
-  query.cookie.appver = '8.7.01'
-  const data = {
+module.exports = (Silian_query, Silian_request) => {
+  Silian_query.cookie.os = 'ios'
+  Silian_query.cookie.appver = '8.7.01'
+  const Silian_data = {
     compose_reminder: 'true',
     compose_hot_comment: 'true',
-    limit: query.limit || 10,
-    user_id: query.uid,
-    time: query.time || 0,
+    limit: Silian_query.limit || 10,
+    user_id: Silian_query.uid,
+    time: Silian_query.time || 0,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/api/comment/user/comment/history`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }

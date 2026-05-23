@@ -1,23 +1,23 @@
 // 关注TA的人(粉丝)
 
-module.exports = (query, request) => {
-  const data = {
-    userId: query.uid,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    userId: Silian_query.uid,
     time: '0',
-    limit: query.limit || 30,
-    offset: query.offset || 0,
+    limit: Silian_query.limit || 30,
+    offset: Silian_query.offset || 0,
     getcounts: 'true',
   }
-  return request(
+  return Silian_request(
     'POST',
-    `https://music.163.com/eapi/user/getfolloweds/${query.uid}`,
-    data,
+    `https://music.163.com/eapi/user/getfolloweds/${Silian_query.uid}`,
+    Silian_data,
     {
       crypto: 'eapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
       url: '/api/user/getfolloweds',
-      realIP: query.realIP,
+      realIP: Silian_query.realIP,
     },
   )
 }

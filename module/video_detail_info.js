@@ -1,19 +1,19 @@
 // 视频点赞转发评论数数据
 
-module.exports = (query, request) => {
-  const data = {
-    threadid: `R_VI_62_${query.vid}`,
+module.exports = (Silian_query, Silian_request) => {
+  const Silian_data = {
+    threadid: `R_VI_62_${Silian_query.vid}`,
     composeliked: true,
   }
-  return request(
+  return Silian_request(
     'POST',
     `https://music.163.com/api/comment/commentthread/info`,
-    data,
+    Silian_data,
     {
       crypto: 'weapi',
-      cookie: query.cookie,
-      proxy: query.proxy,
-      realIP: query.realIP,
+      cookie: Silian_query.cookie,
+      proxy: Silian_query.proxy,
+      realIP: Silian_query.realIP,
     },
   )
 }
